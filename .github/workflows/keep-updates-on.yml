@@ -1,0 +1,30 @@
+# GitHub switches off scheduled workflows after 60 days without a commit, which
+# stopped the 6-hourly site refresh in November 2026. This makes one small commit
+# twice a month so that never happens. (The Setlist App stays on the same way:
+# its scheduled backup commits to the repo.)
+# Commits made here do not trigger a site build.
+
+name: Keep automatic updates on
+
+on:
+  schedule:
+    - cron: '23 9 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Record today's date
+        run: |
+          date -u +%Y-%m-%dT%H:%M:%SZ > .github/last-keepalive.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/last-keepalive.txt
+          git commit -m "Keep automatic updates on"
+          git pull --rebase
+          git push

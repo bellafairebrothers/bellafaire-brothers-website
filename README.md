@@ -34,6 +34,8 @@ The site rebuilds every 6 hours and picks up anything new:
 | Shows | Bandsintown | Add shows on Bandsintown for Artists |
 | Instagram | Instagram | Post as usual |
 
+GitHub switches scheduled updates off after 60 days without a commit, so the **Keep automatic updates on** workflow makes a tiny commit twice a month.
+
 To update right away, go to the repository's **Actions** tab → **Build and deploy site** → **Run workflow**.
 
 ## Secrets (Settings → Secrets and variables → Actions)
