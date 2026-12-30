@@ -7,9 +7,9 @@
   "links": [
     { "label": "Spotify", "url": "https://open.spotify.com/artist/63dLwOuU8L3Ylr6QjHEtq1", "enabled": true, "highlight": false, "expires": "" },
     { "label": "Apple Music", "url": "https://music.apple.com/us/artist/bellafaire-brothers/6797105021", "enabled": true, "highlight": false, "expires": "" },
-    { "label": "YouTube", "url": "https://www.youtube.com/playlist?list=PLOv0iJWcw4Es", "enabled": true, "highlight": false, "expires": "" },
     { "label": "Instagram", "url": "https://www.instagram.com/bellafaire_brothers/", "enabled": true, "highlight": false, "expires": "" },
     { "label": "TikTok", "url": "https://www.tiktok.com/@bellafaire_brothers", "enabled": true, "highlight": false, "expires": "" },
+    { "label": "YouTube", "url": "https://www.youtube.com/playlist?list=PLOv0iJWcw4Es", "enabled": true, "highlight": false, "expires": "" },
     { "label": "Merch", "url": "/merch", "enabled": false, "highlight": false, "expires": "" },
     { "label": "Upcoming shows", "url": "https://www.bandsintown.com/a/15667327-bellafaire-brothers", "enabled": true, "highlight": false, "expires": "" },
     { "label": "Full website", "url": "/", "enabled": false, "highlight": false, "expires": "" }
