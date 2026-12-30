@@ -8,7 +8,6 @@ import { localImage, remoteImage } from '../lib/images';
 import { getReleases } from '../lib/spotify';
 import { getVideos } from '../lib/youtube';
 import { getUpcomingShows, formatShowDate } from '../lib/bandsintown';
-import SocialLinks from '../components/SocialLinks.astro';
 import Icon from '../components/Icon.astro';
 
 const profile = await getImage({ src: localImage(linksPage.profileImage) ?? badge, width: 240, height: 240, fit: 'cover', format: 'webp' });
@@ -23,6 +22,17 @@ const [releaseCover, videoThumb] = await Promise.all([
 ]);
 const showDate = show ? formatShowDate(show.datetime) : undefined;
 const links = getActiveLinks();
+
+// Icon shown at the left of a button, picked from where it links to.
+const iconFor = (url: string): string | undefined => {
+  if (url === '/') return 'globe';
+  if (url.startsWith('/shows')) return 'bandsintown';
+  if (url.startsWith('/music')) return 'music';
+  if (url.startsWith('/videos')) return 'youtube';
+  if (url.startsWith('mailto:') || url.startsWith('/contact')) return 'mail';
+  const sites = { 'instagram.com': 'instagram', 'tiktok.com': 'tiktok', 'spotify.com': 'spotify', 'youtube.com': 'youtube', 'youtu.be': 'youtube', 'facebook.com': 'facebook', 'music.apple.com': 'appleMusic', 'bandsintown.com': 'bandsintown' };
+  return Object.entries(sites).find(([site]) => url.includes(site))?.[1];
+};
 ---
 <Base title="Links" bare>
   <div class="links-page">
@@ -37,7 +47,7 @@ const links = getActiveLinks();
         <li>
           <a class="link feature" href={release.spotifyUrl} target="_blank" rel="noopener">
             {releaseCover && <img src={releaseCover} alt="" width="56" height="56" />}
-            <span>
+            <span class="text">
               <small>New {release.type.toLowerCase()}</small>
               {release.name}
             </span>
@@ -48,7 +58,7 @@ const links = getActiveLinks();
         <li>
           <a class="link feature" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">
             {videoThumb && <img src={videoThumb} alt="" width="56" height="56" class="video-thumb" />}
-            <span>
+            <span class="text">
               <small>Latest music video</small>
               {video.title}
             </span>
@@ -59,7 +69,7 @@ const links = getActiveLinks();
         <li>
           <a class="link feature" href={show.ticketUrl ?? show.eventUrl} target="_blank" rel="noopener">
             <span class="date-chip"><b>{showDate.month}</b>{showDate.day}</span>
-            <span>
+            <span class="text">
               <small>Next show</small>
               {show.venue}, {show.city}
             </span>
@@ -68,6 +78,7 @@ const links = getActiveLinks();
       )}
       {links.map((l) => {
         const external = /^https?:/.test(l.url);
+        const icon = iconFor(l.url);
         return (
           <li>
             <a
@@ -76,17 +87,13 @@ const links = getActiveLinks();
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener' : undefined}
             >
-              <span>{l.label}</span>
+              {icon && <span class="icon"><Icon name={icon} size={24} /></span>}
+              <span class="text">{l.label}</span>
             </a>
           </li>
         );
       })}
     </ul>
-
-    <footer>
-      <SocialLinks size={24} />
-      <a href="/" class="home-link">bellafaire brothers <Icon name="arrow" size={14} /></a>
-    </footer>
   </div>
 </Base>
 
@@ -125,12 +132,13 @@ const links = getActiveLinks();
     gap: 12px;
   }
   .link {
-    display: flex;
+    /* Equal side columns keep the text centered whatever sits on the left. */
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    gap: 10px;
     min-height: 60px;
-    padding: 12px 20px;
+    padding: 8px;
     border-radius: 14px;
     border: 1px solid var(--border);
     background: var(--surface);
@@ -148,10 +156,13 @@ const links = getActiveLinks();
     border-color: var(--sunset);
     color: #120c08;
   }
-  .link.feature {
-    justify-content: flex-start;
-    text-align: left;
-    padding: 8px 16px 8px 8px;
+  .link .text {
+    grid-column: 2;
+    text-wrap: balance;
+  }
+  .link .icon {
+    display: grid;
+    place-items: center;
   }
   .link.feature img {
     width: 56px;
@@ -187,24 +198,5 @@ const links = getActiveLinks();
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--sunset);
-  }
-  footer {
-    margin-top: auto;
-    padding-top: 36px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .home-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--muted);
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-size: 0.8rem;
-    text-decoration: none;
   }
 </style>

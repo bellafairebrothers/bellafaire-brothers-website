@@ -39,7 +39,7 @@ const { name, size = 22 } = Astro.props;
     </Fragment>
   )}
   {name === 'facebook' && <path d="M14 8h3V4.5h-3c-2.2 0-4 1.8-4 4V11H7.5v3.5H10V21h3.5v-6.5h3l.5-3.5h-3.5V8.8c0-.5.3-.8.5-.8z" />}
-  {(name === 'appleMusic' || name === 'tiktok' || name === 'music') && (
+  {(name === 'appleMusic' || name === 'music') && (
     <Fragment>
       <path d="M9 18V6l11-2v12" />
       <circle cx="6.5" cy="18" r="2.5" />
@@ -50,6 +50,13 @@ const { name, size = 22 } = Astro.props;
     <Fragment>
       <rect x="3.5" y="5" width="17" height="15" rx="2" />
       <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </Fragment>
+  )}
+  {name === 'tiktok' && <path d="M13.5 3v12.2a3.8 3.8 0 1 1-3.8-3.8M13.5 3c.3 2.9 2.2 4.8 5 5" />}
+  {name === 'globe' && (
+    <Fragment>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c5 5.2 5 12.8 0 18M12 3c-5 5.2-5 12.8 0 18" />
     </Fragment>
   )}
   {name === 'mail' && (
