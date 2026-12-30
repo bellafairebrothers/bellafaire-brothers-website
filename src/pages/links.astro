@@ -60,8 +60,7 @@ const iconFor = (url: string): string | undefined => {
           <a class="link feature" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">
             {videoThumb && <img src={videoThumb} alt="" width="56" height="56" class="video-thumb" />}
             <span class="text">
-              <small>Latest music video</small>
-              {video.title}
+              “{video.title}” music video
             </span>
           </a>
         </li>
@@ -176,7 +175,7 @@ const iconFor = (url: string): string | undefined => {
     letter-spacing: 0.14em;
     font-size: 0.7rem;
     font-weight: 500;
-    color: var(--sunset);
+    color: var(--muted);
   }
   .date-chip {
     display: grid;
@@ -195,6 +194,6 @@ const iconFor = (url: string): string | undefined => {
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--sunset);
+    color: var(--muted);
   }
 </style>
