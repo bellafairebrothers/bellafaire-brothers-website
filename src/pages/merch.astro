@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { settings, merch } from '../lib/content';
-import badge from '../assets/brand/sunset-cliffs-badge.png';
+import logo from '../assets/brand/logo-white-trimmed.png';
 import { localImage } from '../lib/images';
 
 ---
@@ -24,7 +24,7 @@ import { localImage } from '../lib/images';
                   {img ? (
                     <Image src={img} alt={item.name} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 33vw" />
                   ) : (
-                    <Image src={badge} alt="" width={400} class="placeholder" />
+                    <Image src={logo} alt="" width={400} class="placeholder" />
                   )}
                   {item.soldOut && <span class="sold-out">Sold out</span>}
                 </div>

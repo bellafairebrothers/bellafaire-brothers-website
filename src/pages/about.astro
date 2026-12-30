@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { settings, about } from '../lib/content';
-import badge from '../assets/brand/sunset-cliffs-badge.png';
+import logo from '../assets/brand/logo-white-trimmed.png';
 import { localImage } from '../lib/images';
 import { Content as Bio } from '../content/about.md';
 
-const photo = localImage(about.photo) ?? badge;
+const photo = localImage(about.photo) ?? logo;
 const members = about.members;
 ---
 <Base title="About" description={`About ${settings.bandName}, a band from San Diego, CA.`}>
