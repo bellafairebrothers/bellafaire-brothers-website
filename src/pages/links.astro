@@ -60,7 +60,7 @@ const iconFor = (url: string): string | undefined => {
           <a class="link feature" href={`https://www.youtube.com/watch?v=${video.id}`} target="_blank" rel="noopener">
             {videoThumb && <img src={videoThumb} alt="" width="56" height="56" class="video-thumb" />}
             <span class="text">
-              “{video.title}” music video
+              <span class="title">“{video.title}”</span> music video
             </span>
           </a>
         </li>
@@ -156,6 +156,11 @@ const iconFor = (url: string): string | undefined => {
   .link .text {
     grid-column: 2;
     text-wrap: balance;
+    line-height: 1.35;
+  }
+  /* Wraps as a unit, so a line never breaks inside a short title. */
+  .link .title {
+    display: inline-block;
   }
   .link .icon {
     display: grid;
