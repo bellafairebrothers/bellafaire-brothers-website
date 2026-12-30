@@ -35,8 +35,8 @@ const eventData = upcoming.map((s: Show) => ({
         <ShowList shows={upcoming} />
       ) : (
         <p class="empty">
-          No shows booked right now. Follow us on
-          {settings.social.bandsintown ? <a href={settings.social.bandsintown}>Bandsintown</a> : 'Bandsintown'} or
+          No shows booked right now. Follow us on{' '}
+          <a href={settings.social.bandsintown || 'https://www.bandsintown.com/a/15667327-bellafaire-brothers'}>Bandsintown</a> or{' '}
           <a href={settings.social.instagram}>Instagram</a> to hear about the next one first.
         </p>
       )}

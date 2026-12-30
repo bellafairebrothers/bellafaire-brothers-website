@@ -26,6 +26,7 @@ export const settings = {
     instagram: str(social.instagram),
     spotify: str(social.spotify),
     youtube: str(social.youtube),
+    youtubeChannel: str(social.youtubeChannel),
     appleMusic: str(social.appleMusic),
     bandsintown: str(social.bandsintown),
     tiktok: str(social.tiktok),

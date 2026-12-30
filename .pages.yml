@@ -96,7 +96,8 @@ content:
         fields:
           - { name: instagram, label: Instagram, type: string }
           - { name: spotify, label: Spotify artist page, type: string }
-          - { name: youtube, label: YouTube Music Videos playlist, type: string }
+          - { name: youtube, label: YouTube Music Videos playlist (fills the Videos page), type: string }
+          - { name: youtubeChannel, label: YouTube channel (where the icon goes), type: string }
           - { name: appleMusic, label: Apple Music, type: string }
           - { name: bandsintown, label: Bandsintown, type: string }
           - { name: tiktok, label: TikTok, type: string }

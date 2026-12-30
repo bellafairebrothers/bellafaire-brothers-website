@@ -16,7 +16,9 @@ const labels: Record<string, string> = {
   tiktok: 'TikTok',
   facebook: 'Facebook',
 };
-const links = Object.entries(settings.social).filter(([, url]) => url);
+// The playlist address feeds the Videos page; the icon goes to the channel.
+const { youtubeChannel, ...social } = settings.social;
+const links = Object.entries({ ...social, youtube: youtubeChannel || social.youtube }).filter(([, url]) => url);
 ---
 <ul class="social">
   {links.map(([key, url]) => (
