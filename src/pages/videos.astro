@@ -7,10 +7,9 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 const videos = await getVideos();
 const [featured, ...rest] = videos;
 ---
-<Base title="Videos" description={`Official music videos from ${settings.bandName}.`}>
+<Base title="Music Videos" description={`Official music videos from ${settings.bandName}.`}>
   <div class="container page-header">
-    <p class="eyebrow">Official music videos</p>
-    <h1>Videos</h1>
+    <h1>Music Videos</h1>
   </div>
   <section class="section">
     <div class="container">

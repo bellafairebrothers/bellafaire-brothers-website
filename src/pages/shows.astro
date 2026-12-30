@@ -26,7 +26,6 @@ const eventData = upcoming.map((s: Show) => ({
 <Base title="Shows" description={`Upcoming ${settings.bandName} shows around San Diego.`}>
   {eventData.length > 0 && <script slot="head" type="application/ld+json" set:html={JSON.stringify(eventData)} />}
   <div class="container page-header">
-    <p class="eyebrow">Live</p>
     <h1>Upcoming Shows</h1>
   </div>
   <section class="section">
