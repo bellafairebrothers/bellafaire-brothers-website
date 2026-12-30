@@ -145,13 +145,13 @@ const iconFor = (url: string): string | undefined => {
     transition: border-color 0.15s, transform 0.15s, background 0.15s;
   }
   .link:hover {
-    border-color: var(--sunset);
+    border-color: var(--muted);
     transform: translateY(-1px);
   }
   .link.highlight {
-    background: var(--sunset);
-    border-color: var(--sunset);
-    color: #120c08;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
   }
   .link .text {
     grid-column: 2;
@@ -175,7 +175,6 @@ const iconFor = (url: string): string | undefined => {
   }
   .link small {
     display: block;
-    font-family: var(--font-display);
     text-transform: uppercase;
     letter-spacing: 0.14em;
     font-size: 0.7rem;
@@ -190,7 +189,6 @@ const iconFor = (url: string): string | undefined => {
     flex-shrink: 0;
     border-radius: 8px;
     background: var(--surface-2);
-    font-family: var(--font-display);
     font-size: 1.4rem;
     line-height: 1;
   }

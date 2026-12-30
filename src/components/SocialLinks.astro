@@ -4,8 +4,10 @@ import Icon from './Icon.astro';
 
 interface Props {
   size?: number;
+  /** Full-width rows with names, like the /links page, instead of a row of icons. */
+  rows?: boolean;
 }
-const { size = 22 } = Astro.props;
+const { size = 26, rows = false } = Astro.props;
 
 const labels: Record<string, string> = {
   instagram: 'Instagram',
@@ -20,11 +22,12 @@ const labels: Record<string, string> = {
 const { youtubeChannel, ...social } = settings.social;
 const links = Object.entries({ ...social, youtube: youtubeChannel || social.youtube }).filter(([, url]) => url);
 ---
-<ul class="social">
+<ul class:list={['social', { rows }]}>
   {links.map(([key, url]) => (
     <li>
       <a href={url} target="_blank" rel="noopener" aria-label={labels[key] ?? key} title={labels[key] ?? key}>
-        <Icon name={key} size={size} />
+        <Icon name={key} size={rows ? 38 : size} />
+        {rows && <span>{labels[key] ?? key}</span>}
       </a>
     </li>
   ))}
@@ -45,11 +48,33 @@ const links = Object.entries({ ...social, youtube: youtubeChannel || social.yout
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    color: var(--muted);
+    color: var(--text);
     transition: color 0.15s, background 0.15s;
   }
   a:hover {
-    color: var(--text);
     background: var(--surface-2);
+  }
+  .rows {
+    display: grid;
+    gap: 12px;
+    max-width: 560px;
+  }
+  .rows a {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    width: 100%;
+    height: auto;
+    min-height: 60px;
+    padding: 8px;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color 0.15s;
+  }
+  .rows a:hover {
+    border-color: var(--muted);
+    background: var(--surface);
   }
 </style>

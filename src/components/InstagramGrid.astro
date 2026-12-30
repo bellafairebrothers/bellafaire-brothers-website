@@ -67,18 +67,22 @@ const handle = settings.social.instagram.match(/instagram\.com\/([^/?]+)/)?.[1] 
   .ig-fallback {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 24px;
+    gap: 18px;
+    padding: 20px 24px;
     border: 1px solid var(--border);
     border-radius: var(--radius);
     background: var(--surface);
     text-decoration: none;
-    color: var(--muted);
+    font-weight: 600;
+    color: var(--text);
     transition: border-color 0.15s;
   }
   .ig-fallback:hover {
-    border-color: var(--dusk);
+    border-color: var(--muted);
     color: var(--text);
+  }
+  .ig-fallback :global(svg) {
+    flex-shrink: 0;
   }
   .ig-fallback strong {
     color: var(--text);

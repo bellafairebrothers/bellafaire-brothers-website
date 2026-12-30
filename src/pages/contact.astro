@@ -30,7 +30,7 @@ const contacts = [
         <p class="empty">Send us a message on <a href={settings.social.instagram}>Instagram</a>.</p>
       )}
       <h2 class="follow">Follow us</h2>
-      <SocialLinks size={26} />
+      <SocialLinks rows />
     </div>
   </section>
 </Base>
@@ -55,7 +55,7 @@ const contacts = [
     word-break: break-all;
   }
   .email:hover {
-    color: var(--sunset);
+    color: var(--accent-hover);
   }
   .follow {
     margin-top: 56px;
