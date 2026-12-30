@@ -11,6 +11,7 @@ import SpotifyEmbed from '../components/SpotifyEmbed.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
 import ShowList from '../components/ShowList.astro';
 import InstagramGrid from '../components/InstagramGrid.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 
 const hero = localImage(settings.heroImage) ?? boat;
 const [releases, videos, shows] = await Promise.all([getReleases(), getVideos(), getUpcomingShows()]);
@@ -22,7 +23,6 @@ const latestVideo = videos[0];
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">San Diego, CA</p>
         <h1 class="visually-hidden">{settings.bandName}</h1>
         {settings.tagline && (
           <p class:list={["hero-tagline", { long: settings.tagline.length > 45 }]}>{settings.tagline}</p>
@@ -44,7 +44,6 @@ const latestVideo = videos[0];
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">{latest ? 'Latest release' : 'Music'}</p>
           <h2>{latest?.name ?? 'Listen now'}</h2>
         </div>
         <a class="text-link" href="/music">All music →</a>
@@ -74,8 +73,7 @@ const latestVideo = videos[0];
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Latest video</p>
-            <h2>{latestVideo.title}</h2>
+            <h2><span class="video-name">“{latestVideo.title}”</span> Music Video</h2>
           </div>
           <a class="text-link" href="/videos">All videos →</a>
         </div>
@@ -104,17 +102,20 @@ const latestVideo = videos[0];
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="eyebrow">Instagram</p>
           <h2>Follow along</h2>
         </div>
-        <a class="text-link" href={settings.social.instagram} target="_blank" rel="noopener">Open Instagram →</a>
       </div>
       <InstagramGrid limit={6} />
+      <SocialLinks rows />
     </div>
   </section>
 </Base>
 
 <style>
+  /* Wraps as a unit, so a line never breaks inside a short title. */
+  .video-name {
+    display: inline-block;
+  }
   .hero {
     position: relative;
     overflow: hidden;

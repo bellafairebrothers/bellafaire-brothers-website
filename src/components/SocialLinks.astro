@@ -19,8 +19,11 @@ const labels: Record<string, string> = {
   facebook: 'Facebook',
 };
 // The playlist address feeds the Videos page; the icon goes to the channel.
-const { youtubeChannel, ...social } = settings.social;
-const links = Object.entries({ ...social, youtube: youtubeChannel || social.youtube }).filter(([, url]) => url);
+// Same order as the /links page.
+const { spotify, appleMusic, instagram, tiktok, youtube, youtubeChannel, bandsintown, facebook } = settings.social;
+const links = Object.entries({
+  spotify, appleMusic, instagram, tiktok, youtube: youtubeChannel || youtube, bandsintown, facebook,
+}).filter(([, url]) => url);
 ---
 <ul class:list={['social', { rows }]}>
   {links.map(([key, url]) => (
@@ -56,8 +59,8 @@ const links = Object.entries({ ...social, youtube: youtubeChannel || social.yout
   }
   .rows {
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 12px;
-    max-width: 560px;
   }
   .rows a {
     grid-template-columns: 56px minmax(0, 1fr) 56px;

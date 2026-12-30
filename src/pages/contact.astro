@@ -20,7 +20,7 @@ const contacts = [
         <ul class="contacts">
           {contacts.map((c) => (
             <li>
-              <p class="eyebrow">{c.label}</p>
+              <h2>{c.label}</h2>
               <a href={`mailto:${c.email}`} class="email"><Icon name="mail" /> {c.email}</a>
             </li>
           ))}
@@ -42,8 +42,9 @@ const contacts = [
     display: grid;
     gap: 28px;
   }
-  .contacts .eyebrow {
-    margin: 0 0 4px;
+  .contacts h2 {
+    margin: 0 0 10px;
+    font-size: 1.6rem;
   }
   .email {
     display: inline-flex;

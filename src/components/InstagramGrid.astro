@@ -1,5 +1,4 @@
 ---
-import { settings } from '../lib/content';
 import { getInstagramPosts } from '../lib/instagram';
 import { remoteImage } from '../lib/images';
 import Icon from './Icon.astro';
@@ -10,9 +9,9 @@ interface Props {
 const { limit = 6 } = Astro.props;
 const posts = (await getInstagramPosts()).slice(0, limit);
 const images = await Promise.all(posts.map((p) => remoteImage(p.image, 500)));
-const handle = settings.social.instagram.match(/instagram\.com\/([^/?]+)/)?.[1] ?? '';
 ---
-{posts.length > 0 ? (
+{/* Shows nothing until the Instagram key is set up. */}
+{posts.length > 0 && (
   <div class="ig-grid">
     {posts.map((post, i) => (
       <a href={post.permalink} target="_blank" rel="noopener" class="ig-post">
@@ -21,11 +20,6 @@ const handle = settings.social.instagram.match(/instagram\.com\/([^/?]+)/)?.[1] 
       </a>
     ))}
   </div>
-) : (
-  <a class="ig-fallback" href={settings.social.instagram} target="_blank" rel="noopener">
-    <Icon name="instagram" size={34} />
-    <span>Follow <strong>@{handle}</strong> for photos, clips & show announcements</span>
-  </a>
 )}
 
 <style>
@@ -33,6 +27,7 @@ const handle = settings.social.instagram.match(/instagram\.com\/([^/?]+)/)?.[1] 
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
+    margin-bottom: 24px;
   }
   @media (min-width: 900px) {
     .ig-grid {
@@ -63,28 +58,5 @@ const handle = settings.social.instagram.match(/instagram\.com\/([^/?]+)/)?.[1] 
     right: 8px;
     color: #fff;
     filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8));
-  }
-  .ig-fallback {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 20px 24px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    text-decoration: none;
-    font-weight: 600;
-    color: var(--text);
-    transition: border-color 0.15s;
-  }
-  .ig-fallback:hover {
-    border-color: var(--muted);
-    color: var(--text);
-  }
-  .ig-fallback :global(svg) {
-    flex-shrink: 0;
-  }
-  .ig-fallback strong {
-    color: var(--text);
   }
 </style>
