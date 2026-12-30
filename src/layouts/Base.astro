@@ -22,17 +22,21 @@ const ogImage = await getImage({ src: boat, width: 1200, format: 'jpg' });
 const ogImageUrl = Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage.src;
 const logoImg = await getImage({ src: logo, width: 360, format: 'webp' });
 
-const nav = [
+// hidden: true keeps a page out of the menu and out of search results until it's ready.
+// Delete `hidden: true` to bring it back.
+const pages = [
   { href: '/music', label: 'Music' },
   { href: '/videos', label: 'Videos' },
   { href: '/shows', label: 'Shows' },
-  { href: '/merch', label: 'Merch' },
-  { href: '/photos', label: 'Photos' },
-  { href: '/about', label: 'About' },
+  { href: '/merch', label: 'Merch', hidden: true },
+  { href: '/photos', label: 'Photos', hidden: true },
+  { href: '/about', label: 'About', hidden: true },
   { href: '/contact', label: 'Contact' },
   { href: '/links', label: 'Links' },
 ];
+const nav = pages.filter((page) => !page.hidden);
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isHidden = pages.some((page) => page.hidden && page.href === current);
 ---
 <!doctype html>
 <html lang="en">
@@ -41,6 +45,7 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {isHidden && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
