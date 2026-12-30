@@ -3,14 +3,14 @@
 import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { settings, linksPage, getActiveLinks } from '../lib/content';
-import badge from '../assets/brand/sunset-cliffs-badge.png';
+import logo from '../assets/brand/logo-white-trimmed.png';
 import { localImage, remoteImage } from '../lib/images';
 import { getReleases } from '../lib/spotify';
 import { getVideos } from '../lib/youtube';
 import { getUpcomingShows, formatShowDate } from '../lib/bandsintown';
 import Icon from '../components/Icon.astro';
 
-const profile = await getImage({ src: localImage(linksPage.profileImage) ?? badge, width: 240, height: 240, fit: 'cover', format: 'webp' });
+const topImage = await getImage({ src: localImage(linksPage.profileImage) ?? logo, width: 900, format: 'webp' });
 
 const [releases, videos, shows] = await Promise.all([getReleases(), getVideos(), getUpcomingShows()]);
 const release = linksPage.showLatestRelease ? releases[0] : undefined;
@@ -37,8 +37,9 @@ const iconFor = (url: string): string | undefined => {
 <Base title="Links" bare>
   <div class="links-page">
     <header>
-      <img class="avatar" src={profile.src} alt="" width="120" height="120" />
-      <h1>{settings.bandName}</h1>
+      <h1>
+        <img src={topImage.src} alt={settings.bandName} width={topImage.attributes.width} height={topImage.attributes.height} />
+      </h1>
       {linksPage.tagline && <p class="muted">{linksPage.tagline}</p>}
     </header>
 
@@ -108,21 +109,18 @@ const iconFor = (url: string): string | undefined => {
   }
   header {
     text-align: center;
-    margin-bottom: 28px;
-  }
-  .avatar {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    margin: 0 auto 16px;
-    object-fit: cover;
+    margin-bottom: 36px;
   }
   h1 {
-    font-size: 2rem;
-    margin-bottom: 4px;
+    margin: 0;
+  }
+  h1 img {
+    width: min(300px, 84%);
+    height: auto;
+    margin: 0 auto;
   }
   header p {
-    margin: 0;
+    margin: 16px 0 0;
   }
   .links {
     list-style: none;
